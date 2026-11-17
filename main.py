@@ -12,6 +12,18 @@ except Exception:
         pass
 
 import sys
+import os
+
+# Pracovný priečinok = priečinok s hrou. Cesty k obrázkom sú relatívne
+# ("assets/..."): v exe (PyInstaller onedir) ležia v _internal\
+# (sys._MEIPASS), pri spustení zo zdrojákov vedľa main.py. Bez toho by
+# hra spustená ako exe (cwd = priečinok s Chuj.exe, nie _internal)
+# nenašla assets — rovnaký fix ako v projekte 1000 (main.py).
+if getattr(sys, "frozen", False):
+    os.chdir(sys._MEIPASS)
+else:
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 import pygame
 from gui.screen import Screen
 from gui.menu import Menu
